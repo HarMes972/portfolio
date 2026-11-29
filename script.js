@@ -142,9 +142,10 @@ addEventListener('scroll', () => {
 }, { passive: true });
 
 /* ---------- contact form: validation + send ---------- */
-// Optional: put a Formspree (or similar) endpoint here to send without opening the email app.
-const FORM_ENDPOINT = '';
+// Messages are sent with FormSubmit (https://formsubmit.co). No account needed.
+// The very first message makes FormSubmit email you once to activate the form: click the confirm link in that email.
 const MY_EMAIL = 'sakibhossain0972@gmail.com';
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/' + MY_EMAIL;
 
 const form = $('#contactForm');
 if (form) {
@@ -175,19 +176,29 @@ if (form) {
     const services = [...form.querySelectorAll('input[name=services]:checked')].map(x => x.value).join(', ') || 'Not specified';
     const reply = form.querySelector('input[name=reply]:checked').value;
 
-    if (FORM_ENDPOINT) {
-      try {
-        const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name: f.name.value, email: f.email.value, topic: f.topic.value, reply, services, message: f.message.value }) });
-        if (!r.ok) throw new Error(r.status);
-        ok$.textContent = 'Message sent. I will reply soon.'; ok$.className = 'form-ok show'; form.reset(); return;
-      } catch (_) {
-        ok$.textContent = 'The message could not be sent. Please email me directly at ' + MY_EMAIL + '.'; ok$.className = 'form-ok show bad'; return;
-      }
-    }
-    const body = `Name: ${f.name.value}\nEmail: ${f.email.value}\nTopic: ${f.topic.value}\nPreferred reply: ${reply}\nServices: ${services}\n\n${f.message.value}`;
-    location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent('Portfolio: ' + f.topic.value)}&body=${encodeURIComponent(body)}`;
-    ok$.textContent = 'Your email app should open with the message ready. If nothing opens, email me at ' + MY_EMAIL + '.'; ok$.className = 'form-ok show';
+    const btn = form.querySelector('button[type=submit]');
+    const label = btn.textContent; btn.disabled = true; btn.textContent = 'Sending...';
+    try {
+      const r = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Portfolio message: ' + f.topic.value,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '',
+          name: f.name.value, email: f.email.value, topic: f.topic.value,
+          preferred_reply: reply, services, message: f.message.value
+        })
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || String(data.success) === 'false') throw new Error(data.message || r.status);
+      ok$.textContent = 'Message sent. Thank you, I will reply soon.'; ok$.className = 'form-ok show'; form.reset();
+    } catch (err) {
+      console.error(err);
+      ok$.textContent = 'The message could not be sent. Check your internet connection and try again, or email me at ' + MY_EMAIL + '.';
+      ok$.className = 'form-ok show bad';
+    } finally { btn.disabled = false; btn.textContent = label; }
   });
 }
 

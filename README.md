@@ -9,5 +9,5 @@ Pages: `index.html` (Home), `about.html`, `projects.html`, `contact.html`
 Run locally: `python -m http.server` then open http://localhost:8000
 (Opening index.html by double-click will not load data.json.)
 
-Contact form: validates in the browser, then opens the email app (mailto).
-To send without the email app, paste a Formspree endpoint into `FORM_ENDPOINT` in `script.js`.
+Contact form: validates in the browser, then sends via FormSubmit straight to the owner's inbox.
+First message only: FormSubmit emails you an activation link. Click it once, then every message arrives normally.

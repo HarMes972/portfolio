@@ -7,8 +7,8 @@
 <meta name="description" content="Md. Sakib Hossain, Full Stack Web Developer from Bangladesh.">
 <meta property="og:title" content="Md. Sakib Hossain | Full Stack Developer">
 <meta property="og:description" content="Full Stack Web Developer. Live projects built end to end.">
-<meta property="og:image" content="sakib-hossain.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232f5bff'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'>S</text></svg>">
+<meta property="og:image" content="https://harmes972.github.io/portfolio/sakib-hossain.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c8ff2e'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%230a0a0a' font-family='sans-serif' font-weight='700'>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -18,12 +18,12 @@
 <div class="progress" id="progress"></div>
 
 <header class="nav" id="nav">
-  <a href="#home" class="logo" id="logo">MSH.</a>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact" class="pill">Let's talk ↗</a>
+  <a href="index.html" class="logo" id="logo">MSH.</a>
+  <nav aria-label="Main">
+    <a href="index.html" data-page="index.html">Home</a>
+    <a href="about.html" data-page="about.html">About</a>
+    <a href="projects.html" data-page="projects.html">Projects</a>
+    <a href="contact.html" class="pill" data-page="contact.html">Let's talk ↗</a>
   </nav>
 </header>
 
@@ -34,7 +34,7 @@
       <h1 id="heroTitle" aria-label=""></h1>
       <p class="typed-line"><span id="typed"></span><span class="caret"></span></p>
       <p class="hero-sub" id="heroSub"></p>
-      <a href="#projects" class="btn">View my work ↓</a>
+      <a href="projects.html" class="btn">View my work</a>
     </div>
     <figure class="hero-photo">
       <img id="photo" alt="Portrait">
@@ -47,6 +47,7 @@
     <div>
       <p id="aboutText"></p>
       <div class="edu"><strong id="eduDegree"></strong><span id="eduNote"></span></div>
+      <p class="more"><a href="about.html">Read my full story, skills and education</a></p>
     </div>
   </section>
 
@@ -61,17 +62,19 @@
     <p class="eyebrow">03 / Featured work</p>
     <h2 class="sec-title">Live projects, built end to end</h2>
     <div class="project-grid" id="projectGrid"></div>
+    <p class="more"><a href="projects.html">See the full project list</a></p>
   </section>
 
   <section id="contact" class="section contact">
     <p class="eyebrow">04 / Get in touch</p>
     <h2>Have an idea? Let's build it.</h2>
     <a class="mail" id="mail" href="#"></a>
+    <p><a href="contact.html" class="btn">Send a message</a></p>
     <div class="links" id="links"></div>
   </section>
 </main>
 
-<footer id="footer"></footer>
+<footer id="footer"><noscript>© Md. Sakib Hossain. Please enable JavaScript to see the Home page content.</noscript></footer>
 <script src="script.js?v=3"></script>
 </body>
 </html>
